@@ -10,3 +10,20 @@
 NestJS controllers -> ResourceService -> TypeORM repositories -> MySQL. Five Lab 4 entities. JWT expires in 15 minutes. Customer registration is public; employee creation admin only. Customer tickets are scoped to owner, technician tickets to assignment. Admin manages all. Notifications are records only, no actual SMS/email sending. Login lockout is in-memory and resets on restart. Local HTTP only; production needs TLS and persistent rate limiting. No frontend integration included. Original Express project is not migrated; use fresh database.
 ## Verification
 Dependencies could not be installed in the generation environment (network unavailable). Build and API tests must be performed locally. Lab 5 images unavailable; endpoint names are proposed from Lab 4/6. Do not claim tests passed until verified.
+
+## System Overview
+
+TELEASSIST is a telecommunications service issue reporting and ticket tracking system. It manages customers, employees, issue categories, service tickets, and notifications.
+
+## Technologies Used
+
+- NestJS
+- TypeORM
+- MariaDB
+- HTML, CSS, and JavaScript
+- JWT Authentication
+- Postman
+
+## API Testing
+
+The system provides REST API endpoints for managing records, authentication, and service ticket tracking. Protected endpoints require a valid JWT token.
