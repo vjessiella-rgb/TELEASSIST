@@ -1,0 +1,43 @@
+CREATE DATABASE IF NOT EXISTS teleassist_final;
+USE teleassist_final;
+CREATE TABLE IF NOT EXISTS customers (
+ customerId INT AUTO_INCREMENT PRIMARY KEY,
+ firstName VARCHAR(255) NOT NULL,
+ lastName VARCHAR(255) NOT NULL,
+ email VARCHAR(255) UNIQUE NOT NULL,
+ phoneNumber VARCHAR(255) NOT NULL,
+ passwordHash VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS employees (
+ employeeId INT AUTO_INCREMENT PRIMARY KEY,
+ firstName VARCHAR(255) NOT NULL,
+ lastName VARCHAR(255) NOT NULL,
+ email VARCHAR(255) UNIQUE NOT NULL,
+ role VARCHAR(255) NOT NULL,
+ passwordHash VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS categories (
+ categoryId INT AUTO_INCREMENT PRIMARY KEY,
+ categoryName VARCHAR(255) NOT NULL,
+ description VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS tickets (
+ ticketId INT AUTO_INCREMENT PRIMARY KEY,
+ customerId INT NOT NULL,
+ categoryId INT NOT NULL,
+ employeeId INT NULL,
+ issueDescription VARCHAR(255) NOT NULL,
+ status VARCHAR(255) NOT NULL DEFAULT 'Pending',
+ dateReported DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ FOREIGN KEY (customerId) REFERENCES customers(customerId),
+ FOREIGN KEY (categoryId) REFERENCES categories(categoryId),
+ FOREIGN KEY (employeeId) REFERENCES employees(employeeId)
+);
+CREATE TABLE IF NOT EXISTS notifications (
+ notificationId INT AUTO_INCREMENT PRIMARY KEY,
+ ticketId INT NOT NULL,
+ notificationType VARCHAR(255) NOT NULL,
+ message VARCHAR(255) NOT NULL,
+ sentDate DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ FOREIGN KEY (ticketId) REFERENCES tickets(ticketId)
+);
